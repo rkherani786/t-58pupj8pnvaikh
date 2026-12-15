@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Align privacy policy</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:light-dark(#fff,#121417);color:light-dark(#111418,#eef0f3)}
+main{max-width:680px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:30px;margin:0 0 4px}h2{font-size:20px;margin:28px 0 6px}
+p,li{color:light-dark(#2b313a,#c9d0da)}a{color:light-dark(#0b57d0,#7fb0ff)}
+.d{color:light-dark(#5b626c,#a3aab4);font-size:14px}
+</style>
+</head>
+<body><main>
+<p id="back" hidden><a href="index.html" style="display:inline-block;padding:10px 0;font-weight:600;text-decoration:none">&larr; Back to Align</a></p>
+<script>
+// Show the back link only when this page was opened from inside the app,
+// not when someone visits the hosted policy page directly.
+if (history.length > 1 || /index\.html|\/$/.test(document.referrer)) {
+  var b = document.getElementById('back');
+  b.hidden = false;
+  b.querySelector('a').addEventListener('click', function (e) {
+    if (history.length > 1) { e.preventDefault(); history.back(); }
+  });
+}
+</script>
+<h1>Align privacy policy</h1>
+<p class="d">Applies to Align Beta 0.1 for Android. Last updated December 15, 2026.</p>
+
+<h2>The short version</h2>
+<p>Align Beta 0.1 does not collect, store or share any personal information. It has no accounts, no ads and no analytics, and it does not connect to the internet to send your data anywhere.</p>
+
+<h2>What stays on your phone</h2>
+<p>The numbers you type into the calculators, and whether you accepted the estimates notice, are saved only on your own device so the app remembers them next time. They never leave your phone. Uninstalling Align or clearing its storage deletes them.</p>
+
+<h2>Permissions</h2>
+<p>Align Beta 0.1 does not request access to your camera, location, contacts, photos or microphone.</p>
+
+<h2>Children</h2>
+<p>Align is a home renovation tool intended for adults. It is not directed at children.</p>
+
+<h2>Future versions</h2>
+<p>Later versions of Align may add optional features such as sign-in, saved projects and photo-based plans. Before any version collects personal information, this policy will be updated to explain exactly what is collected, why, and how to delete it, and the app's store listing will be updated to match.</p>
+
+<h2>Estimates, not advice</h2>
+<p>Align gives material estimates only. It is not a quote, inspection, or legal or engineering advice. Always check local permits and use licensed professionals where the law requires them.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:align.homeapp@gmail.com">align.homeapp@gmail.com</a></p>
+</main></body>
+</html>

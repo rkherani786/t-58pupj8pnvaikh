@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B57D0">
+<title>Align</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Align">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--panel:light-dark(#f2f3f5,#1c1f24);--line:light-dark(#d8dade,#2e333a);--ink:light-dark(#111418,#eef0f3);--soft:light-dark(#5b626c,#a3aab4);--blue:light-dark(#0b57d0,#7fb0ff);--blue-bg:light-dark(#e7effc,#16243b);--stop:light-dark(#b3261e,#ff8a80);--stop-bg:light-dark(#fdecea,#3a1a18);--warn:light-dark(#8a5a00,#ffcc66);--warn-bg:light-dark(#fff4dc,#33290f);--ok:light-dark(#146c2e,#7ddc94);--ok-bg:light-dark(#e6f4ea,#13301c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.hd{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.word{font-size:24px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.tag{margin-left:auto;font-size:13px;color:var(--soft);background:var(--panel);padding:4px 10px;border-radius:99px}
+main{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.hero{padding:20px 0 4px}.hero h1{font-size:28px}.hero p{color:var(--soft);margin:6px 0 0}
+.card{background:var(--panel);border-radius:16px;padding:16px;margin-top:14px}
+.card h2{font-size:18px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{font-size:13px;color:var(--soft);display:block;margin-bottom:4px}
+.f{margin-bottom:10px}
+.res{background:var(--blue-bg);border-radius:16px;padding:16px;margin-top:14px}
+.res .big{font-size:34px;font-weight:800;color:var(--blue);line-height:1.1}
+.res .lbl{font-size:14px;color:var(--soft)}
+.res ul{margin:10px 0 0;padding-left:18px}.res li{margin:4px 0}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.flag{border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
+.flag b{display:block}.flag.stop{background:var(--stop-bg);color:var(--stop)}.flag.warn{background:var(--warn-bg);color:var(--warn)}.flag.ok{background:var(--ok-bg);color:var(--ok)}
+.flag p{margin:2px 0 0;color:var(--ink)}
+.hide{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav button{border:0;border-radius:0;background:none;min-height:60px;font-size:12px;font-weight:500;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px}
+nav button[aria-current=page]{color:var(--blue);font-weight:700}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.dis{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.dis input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.steps{margin:0;padding-left:20px}.steps li{margin:8px 0}
+.cta{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:12px;background:var(--blue);color:var(--bg);font-weight:700;text-decoration:none}
+.foot{font-size:13px;color:var(--soft);margin:24px 0 0;text-align:center}
+.foot a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--blue)"><rect x="5" y="5" width="90" height="90" fill="none" stroke="currentColor" stroke-width="10"/><path d="M7 7 L60 60 V95" fill="none" stroke="currentColor" stroke-width="10"/></svg>
+<span class="word">ALIGN</span><span class="tag">Beta 0.1</span>
+</div></header>
+
+<main>
+<!-- WELCOME / DISCLAIMER -->
+<section id="v-welcome">
+  <div class="hero"><h1>Know what your project needs before you start.</h1><p>Quick, honest material estimates for common home jobs.</p></div>
+  <div class="card">
+    <h2>Before you use Align</h2>
+    <p style="margin:0 0 12px">Align gives <b>estimates</b>, not quotes, inspections or engineering advice. Always measure twice, check local permits, and call a licensed professional for electrical, gas, plumbing and structural work. You're responsible for your own work.</p>
+    <label class="dis" for="agree"><input type="checkbox" id="agree"><span style="color:var(--ink)">I understand and want to continue.</span></label>
+    <button id="go" style="width:100%;margin-top:14px;background:var(--blue);color:var(--bg);border-color:var(--blue)" disabled>Continue</button>
+  </div>
+</section>
+
+<!-- PAINT -->
+<section id="v-paint" class="hide">
+  <div class="hero"><h1>Paint</h1><p>Walls of one room, in feet.</p></div>
+  <div class="card">
+    <div class="three">
+      <div class="f"><label for="pL">Length (ft)</label><input id="pL" type="number" inputmode="decimal" value="12"></div>
+      <div class="f"><label for="pW">Width (ft)</label><input id="pW" type="number" inputmode="decimal" value="10"></div>
+      <div class="f"><label for="pH">Height (ft)</label><input id="pH" type="number" inputmode="decimal" value="8"></div>
+    </div>
+    <div class="three">
+      <div class="f"><label for="pD">Doors</label><input id="pD" type="number" inputmode="numeric" value="1"></div>
+      <div class="f"><label for="pWin">Windows</label><input id="pWin" type="number" inputmode="numeric" value="1"></div>
+      <div class="f"><label for="pC">Coats</label><input id="pC" type="number" inputmode="numeric" value="2"></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="pCeil">Ceiling too?</label><select id="pCeil"><option value="0">No</option><option value="1">Yes</option></select></div>
+      <div class="f"><label for="pPrice">Price per 3.78 L can ($)</label><input id="pPrice" type="number" inputmode="decimal" placeholder="optional"></div>
+    </div>
+  </div>
+  <div class="res" id="pRes"></div>
+</section>
+
+<!-- FLOOR -->
+<section id="v-floor" class="hide">
+  <div class="hero"><h1>Flooring and tile</h1><p>Boxes to buy, with waste built in.</p></div>
+  <div class="card">
+    <div class="two">
+      <div class="f"><label for="fL">Length (ft)</label><input id="fL" type="number" inputmode="decimal" value="15"></div>
+      <div class="f"><label for="fW">Width (ft)</label><input id="fW" type="number" inputmode="decimal" value="12"></div>
+    </div>
+    <div class="f"><label for="fT">Material and layout</label><select id="fT">
+      <option value="10">Laminate or vinyl plank, straight (10% waste)</option>
+      <option value="15">Diagonal layout or many corners (15%)</option>
+      <option value="12">Tile, straight (12%)</option>
+      <option value="20">Herringbone or patterned tile (20%)</option>
+    </select></div>
+    <div class="two">
+      <div class="f"><label for="fBox">Sq ft per box</label><input id="fBox" type="number" inputmode="decimal" value="20"></div>
+      <div class="f"><label for="fPrice">Price per sq ft ($)</label><input id="fPrice" type="number" inputmode="decimal" placeholder="optional"></div>
+    </div>
+  </div>
+  <div class="res" id="fRes"></div>
+</section>
+
+<!-- CONCRETE -->
+<section id="v-conc" class="hide">
+  <div class="hero"><h1>Concrete and gravel</h1><p>Pads, slabs and walkways.</p></div>
+  <div class="card">
+    <div class="three">
+      <div class="f"><label for="cL">Length (ft)</label><input id="cL" type="number" inputmode="decimal" value="10"></div>
+      <div class="f"><label for="cW">Width (ft)</label><input id="cW" type="number" inputmode="decimal" value="12"></div>
+      <div class="f"><label for="cT">Thick (in)</label><input id="cT" type="number" inputmode="decimal" value="4"></div>
+    </div>
+    <div class="two">
+      <div class="f"><label for="cG">Gravel base (in)</label><input id="cG" type="number" inputmode="decimal" value="4"></div>
+      <div class="f"><label for="cBag">Bag size</label><select id="cBag"><option value="30">30 kg premix</option><option value="20">20 kg premix</option></select></div>
+    </div>
+  </div>
+  <div class="res" id="cRes"></div>
+</section>
+
+<!-- DRYWALL -->
+<section id="v-dry" class="hide">
+  <div class="hero"><h1>Drywall</h1><p>Sheets, screws, tape and mud for one room.</p></div>
+  <div class="card">
+    <div class="three">
+      <div class="f"><label for="dL">Length (ft)</label><input id="dL" type="number" inputmode="decimal" value="12"></div>
+      <div class="f"><label for="dW">Width (ft)</label><input id="dW" type="number" inputmode="decimal" value="10"></div>
+      <div class="f"><label for="dH">Height (ft)</label><input id="dH" type="number" inputmode="decimal" value="8"></div>
+    </div>
+    <div class="three">
+      <div class="f"><label for="dD">Doors</label><input id="dD" type="number" inputmode="numeric" value="1"></div>
+      <div class="f"><label for="dWin">Windows</label><input id="dWin" type="number" inputmode="numeric" value="1"></div>
+      <div class="f"><label for="dCeil">Ceiling?</label><select id="dCeil"><option value="0">No</option><option value="1">Yes</option></select></div>
+    </div>
+    <div class="f"><label for="dS">Sheet size</label><select id="dS"><option value="32">4 x 8 ft</option><option value="48">4 x 12 ft</option></select></div>
+  </div>
+  <div class="res" id="dRes"></div>
+</section>
+
+<!-- SAFETY -->
+<section id="v-safe" class="hide">
+  <div class="hero"><h1>Do it, or call a pro?</h1><p>How Align sorts home jobs. Ontario rules.</p></div>
+  <div class="flag ok"><b>Go for it, with care</b><p>Painting, caulking, trim, flooring, tile, drywall, fixture swaps with the breaker off, furnace filters.</p></div>
+  <div class="flag warn"><b>Check first</b><p>Finishing a basement, new walls, a bedroom or bathroom usually needs a building permit. Electrical work needs an ESA permit, even when you do it yourself in your own home.</p></div>
+  <div class="flag stop"><b>Licensed or qualified pros only</b><p>Gas lines and gas appliances (TSSA-registered contractor), electrical panels, structural walls, posts and beams (engineer and permit), and garage door torsion springs.</p></div>
+  <div class="flag stop"><b>Smell gas?</b><p>Leave the house first. Don't use switches or your phone inside. Then call your gas utility's emergency line or 911 from outside.</p></div>
+  <p class="note">This is general guidance, not legal or engineering advice. Rules change; confirm with your city's building department.</p>
+</section>
+
+<!-- WHAT'S NEXT (vision; nothing here exists in the app yet) -->
+<section id="v-next" class="hide">
+  <div class="hero"><h1>Where Align is going</h1><p>These calculators are step one. Here's what we're building.</p></div>
+  <div class="res">
+    <div class="lbl">Our mission</div>
+    <p style="margin:6px 0 0;font-weight:600">Give homeowners the power and knowledge to design and fix their own homes, keep them safe while they do it, and send the work that needs a pro to good local contractors.</p>
+  </div>
+  <div class="card">
+    <h2>How Align will work</h2>
+    <ol class="steps">
+      <li><b>Scan your space.</b> Photos and a few measurements from any phone, plus blueprints if you have them.</li>
+      <li><b>Get a real plan.</b> Priced materials, steps, hours, permit and safety flags, and allowances for what can't be seen yet.</li>
+      <li><b>Choose your path.</b> <b>DIY</b> with steps and tools, <b>Hire</b> with a scope that's ready to quote, or <b>Finance</b> with a cost calculator.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>What won't change</h2>
+    <ul class="steps">
+      <li><b>Safety comes from fixed rules.</b> Gas, electrical, structural and other safety calls follow Ontario rules written by a licensed tradesperson, never an AI guess.</li>
+      <li><b>Honest numbers.</b> The likely price and a realistic worst case, with every unknown named.</li>
+      <li><b>Your data is yours.</b> Take everything out anytime. No banner ads, and personal data is never sold.</li>
+      <li><b>Tradespeople first.</b> Align works for good local pros, not against them. Rankings are earned, never bought.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Ideas on the list</h2>
+    <ul class="steps">
+      <li><b>The Map:</b> a floor plan you edit with your fingers, built from real measurements.</li>
+      <li><b>Quote Check:</b> snap a quote and see fair local price ranges and good questions to ask.</li>
+      <li><b>Point and ask:</b> snap a furnace or appliance label to learn its age and what's wrong.</li>
+      <li><b>Emergency mode:</b> offline checklists for floods, power outages and gas smells.</li>
+    </ul>
+    <p class="note">Plans, not promises. Nothing on this page is in the app yet, and there are no dates. What testers tell us decides what comes first.</p>
+  </div>
+  <a class="cta" href="mailto:align.homeapp@gmail.com?subject=Align%20idea">Tell us what you'd want next</a>
+  <p class="note" style="text-align:center">Opens your email app. Built by a licensed tradesperson in Markham, Ontario.</p>
+</section>
+
+<p class="foot">Align Beta 0.1 · Estimates only · <a href="privacy.html">Privacy</a></p>
+</main>
+
+<nav class="hide" id="nav"><div>
+  <button data-v="paint" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3M11 14h2v7h-2z"/></svg>Paint</button>
+  <button data-v="floor"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/></svg>Floor</button>
+  <button data-v="conc"><svg viewBox="0 0 24 24"><path d="M3 17h18v4H3zM6 17V9l6-5 6 5v8"/></svg>Concrete</button>
+  <button data-v="dry"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M12 3v18"/></svg>Drywall</button>
+  <button data-v="safe"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Safety</button>
+  <button data-v="next"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/></svg>Next</button>
+</div></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+const r1=x=>Math.round(x*10)/10;
+const fmt=x=>Math.round(x).toLocaleString('en-CA');
+const money=x=>'$'+Math.round(x).toLocaleString('en-CA');
+const store=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){return null}})();
+const KEY='align.v01.inputs';
+
+/* rules of thumb, labelled in the app */
+const DOOR=20, WIN=15, COVER=350, GAL_L=3.78;            // sq ft per door/window, sq ft per gallon
+const BAG_CUFT={30:0.5,20:0.33};                          // approx yield of premix bags
+const TONNE_PER_YD3=1.4;                                  // compacted crushed gravel, approx
+
+const res=(el,html)=>{$(el).innerHTML=html};
+
+const paint=()=>{
+  const L=n('pL'),W=n('pW'),H=n('pH');
+  const walls=2*(L+W)*H, open=n('pD')*DOOR+n('pWin')*WIN, ceil=$('pCeil').value==='1'?L*W:0;
+  const area=Math.max(0,walls-open)+ceil, coats=Math.max(1,Math.round(n('pC'))||1);
+  const gal=area*coats/COVER, cans=Math.ceil(gal), price=n('pPrice');
+  res('pRes',`<div class="lbl">Paint to buy</div><div class="big">${cans} can${cans===1?'':'s'}</div><div class="lbl">3.78 L each · about ${r1(gal)} gallons needed</div>
+  <ul><li>Paintable area: ${fmt(area)} sq ft${ceil?' (including ceiling)':''}</li><li>${coats} coat${coats===1?'':'s'} at about ${COVER} sq ft per gallon</li><li>Add 1 can of primer for new drywall or big colour changes</li>${price?`<li>Paint cost: about ${money(cans*price)}</li>`:''}</ul>
+  <p class="note">Rule of thumb: doors count as ${DOOR} sq ft, windows ${WIN} sq ft. Check the coverage on your can.</p>`);
+};
+
+const floor=()=>{
+  const area=n('fL')*n('fW'), w=+$('fT').value, box=n('fBox')||20;
+  const need=area*(1+w/100), boxes=Math.ceil(need/box), price=n('fPrice');
+  res('fRes',`<div class="lbl">Boxes to buy</div><div class="big">${boxes} box${boxes===1?'':'es'}</div><div class="lbl">${fmt(boxes*box)} sq ft of material</div>
+  <ul><li>Floor area: ${fmt(area)} sq ft</li><li>With ${w}% waste: ${fmt(need)} sq ft</li>${price?`<li>Material cost: about ${money(boxes*box*price)}</li>`:''}<li>Keep one spare box for future repairs</li></ul>
+  <p class="note">Buy all boxes from the same lot number so the colour matches.</p>`);
+};
+
+const conc=()=>{
+  const L=n('cL'),W=n('cW'),T=n('cT'),G=n('cG');
+  const cuft=L*W*T/12*1.1, yd3=cuft/27, m3=yd3*0.7646;
+  const bagSize=$('cBag').value, bags=Math.ceil(cuft/BAG_CUFT[bagSize]);
+  const gyd3=L*W*G/12/27*1.1, gt=gyd3*TONNE_PER_YD3;
+  const ready=yd3>=1;
+  res('cRes',`<div class="lbl">Concrete needed (10% extra included)</div><div class="big">${r1(m3)} m³</div><div class="lbl">${r1(yd3)} cubic yards · ${fmt(cuft)} cubic feet</div>
+  <ul><li>${ready?'<b>Order ready-mix.</b> At this size, bags mean a lot of mixing by hand.':'Bags are practical at this size.'}</li><li>Or about ${fmt(bags)} bags of ${bagSize} kg premix</li>${G?`<li>Gravel base: about ${r1(gyd3)} cubic yards, roughly ${r1(gt)} tonnes</li>`:''}<li>Area: ${fmt(L*W)} sq ft at ${T}" thick</li></ul>
+  <p class="note">Ready-mix in Ontario is ordered in cubic metres. Bag yields and gravel weight are approximate; check the bag and ask your supplier.</p>`);
+};
+
+const dry=()=>{
+  const L=n('dL'),W=n('dW'),H=n('dH');
+  const walls=2*(L+W)*H, open=n('dD')*DOOR+n('dWin')*WIN, ceil=$('dCeil').value==='1'?L*W:0;
+  const area=Math.max(0,walls-open)+ceil, sheet=+$('dS').value;
+  const sheets=Math.ceil(area*1.1/sheet), screws=Math.ceil(area/100)*100;
+  const tape=Math.ceil(area*0.37/250), mud=Math.ceil(area*0.138/61.7*10)/10;
+  res('dRes',`<div class="lbl">Sheets to buy (10% extra)</div><div class="big">${sheets} sheet${sheets===1?'':'s'}</div><div class="lbl">${sheet===32?'4 x 8':'4 x 12'} ft · ${fmt(area)} sq ft to cover</div>
+  <ul><li>Screws: about ${fmt(screws)} (roughly 1 per sq ft)</li><li>Tape: ${tape} roll${tape===1?'':'s'} of 250 ft</li><li>Joint compound: about ${Math.max(1,Math.ceil(mud))} pail${Math.ceil(mud)>1?'s':''} (3.5 gal ready-mix)</li>${ceil?'<li>Ceilings: use ceiling-rated board and get a helper or a drywall lift</li>':''}</ul>
+  <p class="note">Rules of thumb: about 370 ft of tape and 138 lb of compound per 1,000 sq ft.</p>`);
+};
+
+const calcs={paint,floor,conc,dry};
+const ids=['pL','pW','pH','pD','pWin','pC','pCeil','pPrice','fL','fW','fT','fBox','fPrice','cL','cW','cT','cG','cBag','dL','dW','dH','dD','dWin','dCeil','dS'];
+try{const s=store&&JSON.parse(store.getItem(KEY)||'{}');for(const k in s)if($(k))$(k).value=s[k]}catch(e){}
+const save=()=>{if(!store)return;const o={};for(const k of ids)o[k]=$(k).value;try{store.setItem(KEY,JSON.stringify(o))}catch(e){}};
+document.addEventListener('input',e=>{if(ids.includes(e.target.id)){save();for(const f of Object.values(calcs))f()}});
+for(const f of Object.values(calcs))f();
+
+const show=v=>{for(const s of ['welcome','paint','floor','conc','dry','safe','next'])$('v-'+s).classList.toggle('hide',s!==v);
+  document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));
+  const c=document.querySelector('nav button[aria-current]');if(c)c.setAttribute('aria-current','page');window.scrollTo(0,0)};
+const agreed=()=>{try{return store&&store.getItem('align.v01.agreed')==='1'}catch(e){return false}};
+$('agree').onchange=()=>{$('go').disabled=!$('agree').checked};
+$('go').onclick=()=>{try{store&&store.setItem('align.v01.agreed','1')}catch(e){}$('nav').classList.remove('hide');show('paint')};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+if(agreed()){$('nav').classList.remove('hide');show('paint')}
+}
+</script>
+</body>
+</html>
